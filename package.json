@@ -1,0 +1,17 @@
+{
+	"name": "vertical-tabs-right",
+    "displayName": "Vertical Tabs Right",
+    "description": "Move editor tabs to the right side vertically",
+    "version": "1.0.0",
+    "publisher": "pivell",
+    "engines": {
+    "vscode": "^1.85.0"
+    },
+	"categories": [
+		"Themes"
+	],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/prostopivel/vertical-tab-bar"
+  }
+}

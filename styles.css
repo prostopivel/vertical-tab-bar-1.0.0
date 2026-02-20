@@ -1,0 +1,246 @@
+/* Vertical Tabs Right - Main Styles */
+
+/* Основной контейнер редактора */
+.monaco-workbench .part.editor > .content .editor-group-container {
+  display: flex;
+  flex-direction: row-reverse !important;
+}
+
+/* Контейнер вкладок - вертикальное расположение справа */
+.monaco-workbench .part.editor > .content .editor-group-container > .title {
+  width: 220px !important;
+  height: 100% !important;
+  position: relative !important;
+  order: 2 !important;
+  background-color: var(--vscode-editorGroupHeader-tabsBackground) !important;
+  border-left: 1px solid var(--vscode-editorGroup-border) !important;
+  border-bottom: none !important;
+}
+
+/* Контейнер для вкладок с прокруткой */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+/* Область с вкладками */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 8px 0 !important;
+  gap: 2px !important;
+}
+
+/* Стили для каждой вкладки */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-right: none !important;
+  border-bottom: 1px solid var(--vscode-tab-border) !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+}
+
+/* Убираем правую границу у вкладок */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+  border-right: none !important;
+}
+
+/* Активная вкладка */
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.active {
+  background-color: var(--vscode-tab-activeBackground) !important;
+  border-left: 3px solid var(--vscode-tab-activeBorderTop) !important;
+}
+
+/* Индикатор активности слева */
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.active::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  height: 100% !important;
+  width: 3px !important;
+  background-color: var(--vscode-tab-activeBorderTop) !important;
+}
+
+/* Hover эффект для вкладок */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:hover {
+  background-color: var(--vscode-tab-hoverBackground) !important;
+}
+
+/* Контейнер с иконкой и названием */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .monaco-icon-label {
+  flex: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+
+/* Название файла */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .monaco-icon-label .label-name {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+
+/* Иконки файлов */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .file-icon::before {
+  font-size: 16px !important;
+  margin-right: 0 !important;
+}
+
+/* Действия на вкладке (кнопка закрытия) */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-actions {
+  opacity: 0 !important;
+  transition: opacity 0.2s !important;
+  margin-left: 4px !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:hover .tab-actions {
+  opacity: 1 !important;
+}
+
+/* Область редактора */
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-container {
+  flex: 1 !important;
+  order: 1 !important;
+  width: calc(100% - 200px) !important;
+}
+
+/* Скрываем горизонтальные вкладки в breadcrumbs */
+.monaco-workbench .part.editor > .content .editor-group-container .breadcrumbs-below-tabs {
+  display: none !important;
+}
+
+/* Стили для свернутых групп вкладок */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink {
+  flex-shrink: 0 !important;
+}
+
+/* Стили для dirty state (несохраненные изменения) */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty .monaco-icon-label::before {
+  opacity: 1 !important;
+}
+
+/* Анимации */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+  transition: background-color 0.2s, border-color 0.2s !important;
+}
+
+/* Стили для перетаскивания вкладок */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dragged {
+  opacity: 0.5 !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dragged-over {
+  border-left: 3px solid var(--vscode-tab-dragAndDropBorder) !important;
+}
+
+/* Стили для прокрутки */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container::-webkit-scrollbar-thumb {
+  background: var(--vscode-scrollbarSlider-background) !important;
+  border-radius: 4px !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container::-webkit-scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-hoverBackground) !important;
+}
+
+/* Стили для активного индикатора (полоска слева) */
+.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.active .tab-border-top-container {
+  display: none !important;
+}
+
+/* Скрываем старый верхний бордер */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-border-top-container {
+  display: none !important;
+}
+
+/* Стили для множественных групп редакторов */
+.monaco-workbench .part.editor > .content .editor-group-container {
+  flex-direction: row-reverse !important;
+}
+
+/* Адаптация под разные размеры */
+@media (max-width: 800px) {
+  .monaco-workbench .part.editor > .content .editor-group-container > .title {
+    width: 150px !important;
+  }
+  
+  .monaco-workbench .part.editor > .content .editor-group-container > .editor-container {
+    width: calc(100% - 150px) !important;
+  }
+}
+
+/* Стили для иконок */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .monaco-icon-label::before {
+  font-size: 16px !important;
+}
+
+/* Стили для текста вкладок */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .monaco-icon-label-container {
+  flex: 1 !important;
+  overflow: hidden !important;
+}
+
+/* Стили для скролла при большом количестве вкладок */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin !important;
+}
+
+/* Стили для компактного режима */
+.monaco-workbench .part.editor > .content .editor-group-container.compact > .title .tabs-container > .tab {
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+/* Стили для фокуса на вкладке */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:focus {
+  outline: 1px solid var(--vscode-focusBorder) !important;
+  outline-offset: -1px !important;
+}
+
+/* Стили для вкладок в неактивной группе */
+.monaco-workbench .part.editor > .content .editor-group-container:not(.active) > .title .tabs-container > .tab.active {
+  background-color: var(--vscode-tab-unfocusedActiveBackground) !important;
+  border-left-color: var(--vscode-tab-unfocusedActiveBorderTop) !important;
+}
+
+/* Стили для индикатора dirty */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty .monaco-icon-label::after {
+  content: '●' !important;
+  position: absolute !important;
+  right: 8px !important;
+  color: var(--vscode-tab-activeModifiedBorder) !important;
+  font-size: 12px !important;
+}
+
+/* Стили для плейсхолдера при перетаскивании */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.drop-target {
+  background-color: var(--vscode-list-dropBackground) !important;
+}
